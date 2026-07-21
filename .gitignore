@@ -1,0 +1,22 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+
+# Datos generados y corpus clonado (se reconstruyen con build_index)
+backend/data/corpus/
+backend/data/index.npz
+backend/data/chunks.json
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Entorno y utilidades locales del editor
+.env
+.claude/
+frontend/.claude/
+
+# Imágenes originales sueltas en la raíz (las versionadas viven en docs/ y frontend/)
+/logo.png
+/flipper.webp
