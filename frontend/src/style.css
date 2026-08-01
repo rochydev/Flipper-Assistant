@@ -1,0 +1,177 @@
+/* The Flipper Assistant — interfaz estilo ChatGPT.
+   Limpia, centrada, con barra lateral de historial y tema claro/oscuro.
+   El naranja Flipper (#ff8200) se mantiene solo como acento de marca. */
+
+:root {
+  /* --- claro (por defecto) --- */
+  --bg: #ffffff;
+  --sidebar: #f9f9f9;
+  --sidebar-hover: #ececec;
+  --sidebar-active: #e3e3e3;
+  --composer: #f4f4f4;
+  --user-bubble: #f4f4f4;
+  --panel: #ffffff;
+  --surface: #f7f7f8;
+  --border: #e5e5e5;
+  --border-strong: #d0d0d0;
+  --text: #0d0d0d;
+  --text-soft: #3a3a3a;
+  --muted: #767676;
+  --accent: #ff7a00;
+  --accent-soft: rgba(255, 122, 0, 0.12);
+  --danger: #d92d20;
+  --code-bg: #f4f4f5;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+
+  --font-ui: 'Söhne', ui-sans-serif, -apple-system, 'Segoe UI', system-ui,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sidebar-w: 260px;
+}
+
+:root[data-theme='dark'] {
+  --bg: #212121;
+  --sidebar: #171717;
+  --sidebar-hover: #2a2a2a;
+  --sidebar-active: #2f2f2f;
+  --composer: #303030;
+  --user-bubble: #303030;
+  --panel: #1c1c1c;
+  --surface: #2a2a2a;
+  --border: #363636;
+  --border-strong: #4a4a4a;
+  --text: #ececec;
+  --text-soft: #d4d4d4;
+  --muted: #9b9b9b;
+  --accent: #ff8a2b;
+  --accent-soft: rgba(255, 138, 43, 0.16);
+  --danger: #ff6b60;
+  --code-bg: #2a2a2a;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#app {
+  height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* scrollbars discretas */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+/* --- resaltado de código, temático (sin css externo de highlight.js) --- */
+.hljs {
+  color: var(--text-soft);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-meta {
+  color: #c026d3;
+}
+:root[data-theme='dark'] .hljs-keyword,
+:root[data-theme='dark'] .hljs-selector-tag,
+:root[data-theme='dark'] .hljs-built_in,
+:root[data-theme='dark'] .hljs-meta {
+  color: #e879f9;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag {
+  color: #16a34a;
+}
+:root[data-theme='dark'] .hljs-string,
+:root[data-theme='dark'] .hljs-attr {
+  color: #86efac;
+}
+.hljs-number,
+.hljs-literal {
+  color: #ea580c;
+}
+.hljs-title,
+.hljs-section,
+.hljs-function .hljs-title {
+  color: #2563eb;
+}
+:root[data-theme='dark'] .hljs-title,
+:root[data-theme='dark'] .hljs-section {
+  color: #93c5fd;
+}
+.hljs-name,
+.hljs-type {
+  color: #0891b2;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes flash {
+  0% { background: var(--accent-soft); }
+  100% { background: transparent; }
+}
