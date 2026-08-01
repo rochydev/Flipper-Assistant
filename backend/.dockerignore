@@ -1,0 +1,6 @@
+.venv
+__pycache__
+*.pyc
+data/corpus
+data/index.npz
+data/chunks.json
